@@ -1,5 +1,5 @@
 let paragraphText = document.querySelector("p");
-paragraphText.innerHTML = "Hello Word!";
+paragraphText.innerHTML = "Hello World!";
 paragraphText.style.fontWeight = "bold";
 
 function showStudentsName() {
