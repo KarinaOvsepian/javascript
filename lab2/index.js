@@ -50,7 +50,7 @@ console.log("Changed variable: ",variable);
 function scoreTellerIf (score) {
     if (score <= 3 && score > 0) return "Незадовільно";
     if (score <=6) return "Задовільно";
-    if (score >= 9) return "Добре";
+    if (score <= 9) return "Добре";
     if (score <= 12) return "Відмінно";
     return "Некоректно введена оцінка!";
 }
@@ -59,7 +59,7 @@ console.log("Score (if): ",scoreTellerIf(12));
 function scoreTellerQ (score) {
     return (score <= 3 && score > 0) ? "Незадовільно" :
         (score <= 6) ? "Задовільно" :
-            (score >= 9) ? "Добре" :
+            (score <= 9) ? "Добре" :
                 (score <= 12) ? "Відмінно" :
                     "Некоректно введена оцінка!";
 }
