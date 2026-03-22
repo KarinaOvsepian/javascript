@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Shop Manager Pro</title>
+    <link rel="stylesheet" href="task4.css">
+    <script src="task4.js" defer></script>
+</head>
+<body>
+
+<div class="grid">
+    <div class="space-y-4">
+        <div class="card">
+            <h2>Додати/Оновити товар</h2>
+            <div class="form-group">
+                <label>ID товару:</label>
+                <input type="number" id="prod-id" placeholder="Напр: 101">
+            </div>
+            <div class="form-group">
+                <label>Назва:</label>
+                <input type="text" id="prod-name" placeholder="Назва продукту">
+            </div>
+            <div class="form-group">
+                <label>Ціна:</label>
+                <input type="number" id="prod-price" step="0.01">
+            </div>
+            <div class="form-group">
+                <label>Кількість на складі:</label>
+                <input type="number" id="prod-qty">
+            </div>
+            <button class="btn-add" onclick="saveProduct()">Зберегти товар</button>
+            <button style="background: #ef4444; color: white;" onclick="deleteProduct()">Видалити за ID</button>
+        </div>
+
+        <div class="card">
+            <h2>Пошук та Замовлення</h2>
+            <input type="text" id="search-name" placeholder="Введіть назву для пошуку..." oninput="searchProduct()">
+            <div id="search-result" style="margin-top: 10px; font-size: 0.9rem;"></div>
+            <button class="btn-order" onclick="placeOrder()">Оформити замовлення (для знайденого)</button>
+        </div>
+    </div>
+
+    <div class="space-y-4">
+        <div class="card">
+            <h2>Каталог продукції</h2>
+            <table id="product-table">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Назва</th>
+                    <th>Ціна</th>
+                    <th>Склад</th>
+                    <th>Історія</th>
+                </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>Лог подій</h2>
+            <div id="event-log" class="log">Система готова...</div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

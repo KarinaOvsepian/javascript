@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 2</title>
+    <link rel="stylesheet" href="task2.css">
+    <script src="task2.js" defer></script>
+</head>
+<body>
+<div class="traffic-light">
+    <div class="light red" id="redLight"></div>
+    <div class="light yellow" id="yellowLight"></div>
+    <div class="light green" id="greenLight"></div>
+</div>
+
+<div class="status" id="status">Налаштування...</div>
+
+<div class="timers">
+    <div class="timer">Червоний: <span id="redTimer">--</span>с</div>
+    <div class="timer">Жовтий: <span id="yellowTimer">--</span>с</div>
+    <div class="timer">Зелений: <span id="greenTimer">--</span>с</div>
+</div>
+
+<div class="controls">
+    <button class="btn-primary" onclick="setCustomTimes()">Налаштувати час</button>
+    <button class="btn-success" onclick="nextState()" id="nextBtn">Наступний стан</button>
+    <button class="btn-warning" onclick="startTrafficLight()">Старт</button>
+    <button class="btn-danger" onclick="stopTrafficLight()">Стоп</button>
+</div>
+</body>
+</html>

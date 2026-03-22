@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 3</title>
+    <link rel="stylesheet" href="task3.css">
+    <script src="task3.js" defer></script>
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <h2>Поточний час</h2>
+        <div id="digital-clock">00<span class="blink">:</span>00<span class="blink">:</span>00</div>
+    </div>
+
+    <div class="card">
+        <h2>Таймер до події</h2>
+        <input type="datetime-local" id="countdown-input">
+        <div id="countdown-display" class="result">Оберіть дату та час...</div>
+    </div>
+
+    <div class="card">
+        <h2>Календар та День народження</h2>
+        <label>Оберіть місяць та рік:</label>
+        <input type="month" id="calendar-month-input">
+
+        <div id="calendar-container">
+            <div id="calendar-header" style="text-align: center; font-weight: bold; margin-bottom: 5px;"></div>
+            <div class="calendar-grid" id="calendar-days"></div>
+        </div>
+
+        <hr style="margin: 20px 0; border: 0; border-top: 1px solid #e2e8f0;">
+
+        <label>Коли ваш День народження? (рік не має значення)</label>
+        <input type="date" id="birthday-input">
+        <div id="birthday-countdown" class="result">Чекаємо на дату...</div>
+    </div>
+</div>
+
+</body>
+</html>

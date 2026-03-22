@@ -39,7 +39,7 @@ function colorsChanges(array) {
     }
     console.log("Array without blue: ", [...array]);
 
-    let str = array.join(" ");
+    let str = array.join(" , ");
     console.log("New string from array: ", str);
 }
 let colors = ["red", "green", "blue", "purple"];
@@ -70,7 +70,7 @@ function studentsChange(array) {
     array.push({name: "Adele", age: 17, course: 1});
     console.log("An array after adding one student: ", [...array]);
     array.sort((a, b) => b.age - a.age);
-    console.log("Array in descendenting order: ", [...array]);
+    console.log("Array in descendant order: ", [...array]);
     let junior = array.find(item => item.course === 3);
     console.log("Juniors: ", junior);
 }
@@ -122,10 +122,16 @@ function libraryManagement(initialBooks = []) {
         },
 
         toggleBookAvailability(title, isBorrowed) {
-            const book = books.find(book => book.title === title);
-            if (book) {
-                book.isAvailable = !isBorrowed;
-            }
+            // const book = books.find(book => book.title === title);
+            // if (book) {
+            //     book.isAvailable = !isBorrowed;
+            // }
+
+            books = books.map(book => {
+                if (book.title === title) {
+                    book.isAvailable = !isBorrowed;
+                }
+            return book;})
         },
 
         sortBooksByPages() {
@@ -171,6 +177,8 @@ console.log("Found books: ", myLibrary.displayLibrary());
 
 
 myLibrary.toggleBookAvailability("1984", true);
+console.log("All books toggle:", myLibrary.displayLibrary());
+
 
 console.log("Statistics:", myLibrary.getBooksStatistics());
 console.log("Sorting by page:", myLibrary.sortBooksByPages());
