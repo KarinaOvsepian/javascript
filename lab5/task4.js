@@ -1,13 +1,9 @@
-// --- СТРУКТУРИ ДАНИХ ---
-const productsMap = new Map();      // Основне сховище: ID -> Об'єкт продукту
-const ordersSet = new Set();        // Унікальні ID замовлень
-const editHistory = new WeakMap();  // Метадані: Об'єкт продукту -> Масив логів змін
-const activeProducts = new WeakSet(); // Ті, що зараз у пошуку або "вибрані"
+const productsMap = new Map();
+const ordersSet = new Set();
+const editHistory = new WeakMap();
+const activeProducts = new WeakSet();
 
 let lastFoundProduct = null;
-
-// --- ФУНКЦІОНАЛ ---
-
 function saveProduct() {
     const id = parseInt(document.getElementById('prod-id').value);
     const name = document.getElementById('prod-name').value;
@@ -20,20 +16,17 @@ function saveProduct() {
     let isNew = !productsMap.has(id);
 
     if (!isNew) {
-        // Оновлення існуючого
         product = productsMap.get(id);
         const oldInfo = `Ціна: ${product.price}, К-ть: ${product.qty}`;
         product.name = name;
         product.price = price;
         product.qty = qty;
 
-        // Використання WeakMap для історії
         const history = editHistory.get(product) || [];
         history.push(`Змінено о ${new Date().toLocaleTimeString()}: ${oldInfo}`);
         editHistory.set(product, history);
         logEvent(`Оновлено товар ID ${id}`);
     } else {
-        // Додавання нового
         product = { id, name, price, qty };
         productsMap.set(id, product);
         editHistory.set(product, [`Створено о ${new Date().toLocaleTimeString()}`]);
@@ -63,12 +56,11 @@ function searchProduct() {
         return;
     }
 
-    // Пошук у Map
     const found = Array.from(productsMap.values()).find(p => p.name.toLowerCase().includes(query));
 
     if (found) {
         lastFoundProduct = found;
-        activeProducts.add(found); // Додаємо у WeakSet (як активний у сесії)
+        activeProducts.add(found);
         resultDiv.innerHTML = `Знайдено: <b>${found.name}</b> | Ціна: $${found.price} | На складі: ${found.qty}`;
     } else {
         resultDiv.innerHTML = "Нічого не знайдено";
@@ -80,19 +72,15 @@ function placeOrder() {
     if (!lastFoundProduct) return alert("Спочатку знайдіть товар!");
     if (lastFoundProduct.qty <= 0) return alert("Товару немає на складі!");
 
-    // Зменшуємо кількість
     lastFoundProduct.qty -= 1;
 
-    // Реєструємо замовлення в Set
     const orderId = Date.now();
     ordersSet.add(orderId);
 
     logEvent(`Замовлення #${orderId} оформлено на ${lastFoundProduct.name}`);
     renderTable();
-    searchProduct(); // Оновити статус у пошуку
+    searchProduct();
 }
-
-// --- ДОПОМІЖНІ ФУНКЦІЇ ---
 
 function logEvent(msg) {
     const log = document.getElementById('event-log');

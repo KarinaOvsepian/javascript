@@ -1,14 +1,7 @@
-:root {
-    --primary: #6366f1;
-    --bg: #f8fafc;
-    --card: #ffffff;
-    --text: #1e293b;
-}
-
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: var(--bg);
-    color: var(--text);
+    background-color: #f8fafc;
+    color: #1e293b;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -24,15 +17,14 @@ body {
 }
 
 .card {
-    background: var(--card);
+    background: #ffffff;
     padding: 20px;
     border-radius: 12px;
     box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
 }
 
-h2 { margin-top: 0; color: var(--primary); font-size: 1.2rem; }
+h2 { margin-top: 0; color: #6366f1; font-size: 1.2rem; }
 
-/* Цифровий годинник */
 #digital-clock {
     font-size: 3rem;
     font-weight: bold;
@@ -48,7 +40,6 @@ h2 { margin-top: 0; color: var(--primary); font-size: 1.2rem; }
     50% { opacity: 0; }
 }
 
-/* Форми та інпути */
 input {
     padding: 8px;
     border: 1px solid #cbd5e1;
@@ -58,7 +49,6 @@ input {
     box-sizing: border-box;
 }
 
-/* Календар */
 .calendar-grid {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
@@ -69,7 +59,7 @@ input {
 
 .day-name { font-weight: bold; font-size: 0.8rem; color: #64748b; }
 .day { padding: 8px; border-radius: 4px; background: #f1f5f9; font-size: 0.9rem; }
-.today { background: var(--primary); color: white; }
+.today { background: #6366f1; color: white; }
 
 .result {
     margin-top: 10px;

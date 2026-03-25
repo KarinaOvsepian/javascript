@@ -1,24 +1,21 @@
-// Змінні для зберігання стану
-var isOn = false;
-var currentType = "normal";
-var currentBrightness = 100; // в процентах
-var timer = null; // тут буде зберігатись таймер автовимкнення
+let isOn = false;
+let currentType = "normal";
+let currentBrightness = 100;
+let timer = null;
 
-// Беремо елементи зі сторінки
-var bulb = document.getElementById("bulb");
-var statusText = document.getElementById("statusText");
-var typeSelect = document.getElementById("bulbType");
-var brightnessText = document.getElementById("brightness-text");
-var timerText = document.getElementById("timer-text");
+let bulb = document.getElementById("bulb");
+let statusText = document.getElementById("statusText");
+let typeSelect = document.getElementById("bulbType");
+let brightnessText = document.getElementById("brightness-text");
+let timerText = document.getElementById("timer-text");
 
-// Коли змінюється тип - оновлюємо змінну і вимикаємо лампочку
 typeSelect.onchange = function() {
     currentType = typeSelect.value;
     turnOff();
 }
 
 function turnOn() {
-    if (isOn == true) {
+    if (isOn === true) {
         alert("Лампочка вже увімкнена!");
         return;
     }
@@ -26,26 +23,22 @@ function turnOn() {
     isOn = true;
     statusText.textContent = "Лампочка увімкнена";
 
-    // Додаємо потрібний клас залежно від типу
-    if (currentType == "normal") {
+    if (currentType === "normal") {
         bulb.classList.add("on-normal");
-    } else if (currentType == "eco") {
+    } else if (currentType === "eco") {
         bulb.classList.add("on-eco");
-    } else if (currentType == "led") {
+    } else if (currentType === "led") {
         bulb.classList.add("on-led");
     }
 
-    // Показуємо яскравість якщо це не еко
-    if (currentType != "eco") {
+    if (currentType !== "eco") {
         brightnessText.textContent = "Яскравість: " + currentBrightness + "%";
-        // Змінюємо прозорість щоб показати яскравість
         bulb.style.opacity = currentBrightness / 100;
     } else {
         brightnessText.textContent = "Енергозберігаюча лампочка не підтримує регулювання яскравості";
         bulb.style.opacity = 1;
     }
 
-    // Запускаємо таймер автовимкнення - 5 хвилин = 300000 мс
     startTimer();
 }
 
@@ -54,41 +47,34 @@ function turnOff() {
     statusText.textContent = "Лампочка вимкнена";
     brightnessText.textContent = "";
 
-    // Видаляємо всі класи підсвітки
     bulb.classList.remove("on-normal");
     bulb.classList.remove("on-eco");
     bulb.classList.remove("on-led");
 
     bulb.style.opacity = 1;
 
-    // Зупиняємо таймер
     stopTimer();
 }
 
 function changeBrightness() {
-    // Якщо лампочка вимкнена - не можна
-    if (isOn == false) {
+    if (isOn === false) {
         alert("Спочатку увімкніть лампочку!");
         return;
     }
 
-    // Еко не підтримує яскравість
-    if (currentType == "eco") {
+    if (currentType === "eco") {
         alert("Енергозберігаюча лампочка не підтримує регулювання яскравості!");
         return;
     }
 
-    var inputValue = prompt("Введіть яскравість від 10 до 100:");
+    let inputValue = prompt("Введіть яскравість від 10 до 100:");
 
-    // Якщо натиснули Скасувати
     if (inputValue == null) {
         return;
     }
 
-    // Перетворюємо рядок на число
-    var number = parseInt(inputValue);
+    let number = parseInt(inputValue);
 
-    // Перевірка правильності
     if (isNaN(number) || number < 10 || number > 100) {
         alert("Неправильне значення! Введіть число від 10 до 100.");
         return;
@@ -100,16 +86,14 @@ function changeBrightness() {
 }
 
 function startTimer() {
-    // Якщо таймер вже є - спочатку зупиняємо старий
     stopTimer();
 
-    timerText.textContent = "⏱ Автовимкнення через 5 хвилин бездіяльності";
+    timerText.textContent = "Автовимкнення через 5 хвилин бездіяльності";
 
-    // setTimeout - спрацює один раз через 5 хвилин
     timer = setTimeout(function() {
         alert("Лампочка автоматично вимкнулась через 5 хвилин бездіяльності!");
         turnOff();
-    }, 300000); // 300000 мс = 5 хвилин
+    }, 300000);
 }
 
 function stopTimer() {
@@ -120,15 +104,14 @@ function stopTimer() {
     timerText.textContent = "";
 }
 
-// Скидаємо таймер якщо користувач щось робить на сторінці
 document.onmousemove = function() {
-    if (isOn == true) {
+    if (isOn === true) {
         startTimer();
     }
 }
 
 document.onclick = function() {
-    if (isOn == true) {
+    if (isOn === true) {
         startTimer();
     }
 }

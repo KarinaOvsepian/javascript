@@ -1,4 +1,3 @@
-// Налаштування часу за замовчуванням
 let times = {
     red: 5,
     yellow: 3,
@@ -24,14 +23,12 @@ const timers = {
     green: document.getElementById('greenTimer')
 };
 
-// Функція очищення всіх ламп
 function clearLights() {
     Object.values(lights).forEach(light => {
         light.classList.remove('active', 'blink');
     });
 }
 
-// Встановлення активної лампи
 function setActiveLight(state) {
     clearLights();
     switch(state) {
@@ -50,26 +47,23 @@ function setActiveLight(state) {
     }
 }
 
-// Оновлення статусу та таймерів
 function updateStatus(state, remainingTime = null) {
     const statusText = {
-        'red': `🔴 ЧЕРВОНИЙ`,
-        'yellow': `🟡 ЖОВТИЙ`,
-        'green': `🟢 ЗЕЛЕНИЙ`,
-        'yellowBlink': `🟡 ЖОВТИЙ (миготить)`
+        'red': `ЧЕРВОНИЙ`,
+        'yellow': `ЖОВТИЙ`,
+        'green': `ЗЕЛЕНИЙ`,
+        'yellowBlink': `ЖОВТИЙ (миготить)`
     };
 
     statusEl.textContent = remainingTime !== null ?
         `${statusText[state] || state} (${remainingTime}с)` :
         statusText[state] || state;
 
-    // Оновлення таймерів
     Object.keys(times).forEach(color => {
         timers[color].textContent = times[color];
     });
 }
 
-// Основний цикл світлофора
 function trafficLightCycle() {
     if (currentState === 'red') {
         setTimeout(() => {
@@ -97,12 +91,11 @@ function trafficLightCycle() {
     }
 }
 
-// Миготіння жовтого (3 рази)
 function blinkYellow() {
     blinkCount = 0;
     const blinkInterval = setInterval(() => {
         blinkCount++;
-        if (blinkCount >= 6) { // 3 повних миготіння (вкл/викл)
+        if (blinkCount >= 6) {
             clearInterval(blinkInterval);
             currentState = 'red';
             updateStatus(currentState);
@@ -112,7 +105,6 @@ function blinkYellow() {
     }, 500);
 }
 
-// Налаштування кастомного часу
 function setCustomTimes() {
     stopTrafficLight();
 
@@ -124,14 +116,12 @@ function setCustomTimes() {
     updateTimers();
 }
 
-// Оновлення відображення таймерів
 function updateTimers() {
     Object.keys(times).forEach(color => {
         timers[color].textContent = times[color];
     });
 }
 
-// Наступний стан вручну
 function nextState() {
     stopTrafficLight();
     const currentIndex = states.indexOf(currentState);
@@ -142,7 +132,6 @@ function nextState() {
     setActiveLight(currentState);
 }
 
-// Старт світлофора
 function startTrafficLight() {
     stopTrafficLight();
     currentState = 'red';
@@ -151,7 +140,6 @@ function startTrafficLight() {
     trafficLightCycle();
 }
 
-// Стоп світлофора
 function stopTrafficLight() {
     if (intervalId) clearInterval(intervalId);
     if (timeoutId) clearTimeout(timeoutId);
@@ -161,6 +149,5 @@ function stopTrafficLight() {
     updateStatus('stop');
 }
 
-// Ініціалізація
 updateStatus('setup');
 updateTimers();

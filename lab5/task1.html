@@ -2,7 +2,7 @@
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
-    <title>Симулятор лампочки</title>
+    <title>Task 1</title>
     <link rel="stylesheet" href="task1.css">
     <script src="index.js" defer></script>
 </head>
@@ -10,7 +10,6 @@
 
 <h1>Симулятор лампочки</h1>
 
-<!-- Вибір типу лампочки -->
 <div>
     <label for="bulbType">Виберіть тип лампочки:</label><br><br>
     <select id="bulbType">
@@ -20,21 +19,17 @@
     </select>
 </div>
 
-<!-- Сама лампочка -->
 <div id="bulb"></div>
 
-<!-- Статус -->
 <div id="statusText">Лампочка вимкнена</div>
 
-<!-- Кнопки -->
 <div>
     <button onclick="turnOn()">Включити</button>
     <button onclick="turnOff()">Вимкнути</button>
 </div>
 
-<!-- Яскравість (тільки для звичайної та LED) -->
 <div id="brightness-block">
-    <button onclick="changeBrightness()">Змінити яскравість (prompt)</button>
+    <button onclick="changeBrightness()">Змінити яскравість</button>
 </div>
 
 <p id="brightness-text"></p>
