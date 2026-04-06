@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список завдань</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style2.css">
+    <script src="task2.js" defer></script>
+</head>
+<body>
+
+<header>
+    <h1>Мої завдання</h1>
+    <div class="stats-badge" id="stats-display">0 / 0 виконано</div>
+</header>
+
+<main>
+    <!-- Add form -->
+    <form class="add-form" onsubmit="handleAdd(event)" novalidate>
+        <input
+                type="text"
+                id="new-task-input"
+                class="add-input"
+                placeholder="Нове завдання..."
+                required
+                minlength="1"
+                maxlength="200"
+                autocomplete="off"
+        >
+        <button type="submit" class="btn-add">+ Додати</button>
+    </form>
+
+    <!-- Sort controls -->
+    <div class="controls">
+        <span class="control-label">Сортування:</span>
+        <button class="pill-btn" data-sort="created" onclick="handleSort('created')">За датою додавання</button>
+        <button class="pill-btn" data-sort="updated" onclick="handleSort('updated')">За датою оновлення</button>
+        <button class="pill-btn" data-sort="done"    onclick="handleSort('done')">За виконанням</button>
+        <button class="pill-btn reset" onclick="resetSort()">× скинути</button>
+    </div>
+
+    <ul id="task-list" role="list" aria-label="Список завдань"></ul>
+</main>
+
+<div id="toast-container" role="status" aria-live="polite"></div>
+</body>
+</html>
