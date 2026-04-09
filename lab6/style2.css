@@ -20,7 +20,6 @@ body {
     min-height: 100vh;
 }
 
-/* ── Header ── */
 header {
     background: var(--surface);
     border-bottom: 1px solid var(--border);
@@ -50,14 +49,12 @@ header h1 {
     white-space: nowrap;
 }
 
-/* ── Main ── */
 main {
     max-width: 720px;
     margin: 0 auto;
     padding: 32px 24px 80px;
 }
 
-/* ── Add form ── */
 .add-form {
     display: flex;
     gap: 10px;
@@ -100,7 +97,6 @@ main {
 .btn-add:hover { opacity: 0.85; transform: translateY(-1px); }
 .btn-add:active { transform: translateY(0); }
 
-/* ── Controls ── */
 .controls {
     display: flex;
     flex-wrap: wrap;
@@ -140,14 +136,12 @@ main {
     background: var(--border);
 }
 
-/* ── Task list ── */
 #task-list {
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
 
-/* ── Empty state ── */
 .empty-state {
     text-align: center;
     padding: 60px 20px;
@@ -156,7 +150,6 @@ main {
     line-height: 1.6;
 }
 
-/* ── Task item ── */
 .task-item {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -185,7 +178,6 @@ main {
     background: var(--bg);
 }
 
-/* Checkbox */
 .task-check {
     width: 22px;
     height: 22px;
@@ -218,7 +210,6 @@ main {
 }
 .task-item.done .task-check::after { opacity: 1; }
 
-/* Text (editable) */
 .task-text {
     flex: 1;
     font-size: 0.95rem;
@@ -263,7 +254,6 @@ main {
 }
 .btn-delete:hover { background: var(--accent-light); color: var(--accent); }
 
-/* ── Toast ── */
 #toast-container {
     position: fixed;
     bottom: 28px;
@@ -297,7 +287,6 @@ main {
     to { opacity: 0; transform: translateX(16px); }
 }
 
-/* ── Responsive ── */
 @media (max-width: 600px) {
     header { padding: 14px 18px; }
     main { padding: 20px 14px 60px; }

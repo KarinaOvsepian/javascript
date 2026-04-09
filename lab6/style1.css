@@ -19,7 +19,6 @@ body {
     min-height: 100vh;
 }
 
-/* ── Header ── */
 header {
     background: var(--surface);
     border-bottom: 1px solid var(--border);
@@ -48,14 +47,12 @@ header h1 {
     border-radius: 20px;
 }
 
-/* ── Main ── */
 main {
     max-width: 1100px;
     margin: 0 auto;
     padding: 32px 24px 80px;
 }
 
-/* ── Controls ── */
 .controls {
     display: flex;
     flex-wrap: wrap;
@@ -109,14 +106,12 @@ main {
     align-self: center;
 }
 
-/* ── Grid ── */
 #product-list {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
     gap: 20px;
 }
 
-/* ── Empty state ── */
 .empty-state {
     grid-column: 1 / -1;
     text-align: center;
@@ -125,7 +120,6 @@ main {
 }
 .empty-state p { font-size: 1rem; line-height: 1.6; }
 
-/* ── Card ── */
 .product-card {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -239,7 +233,6 @@ main {
 }
 .btn-delete:hover { background: var(--accent); color: #fff; }
 
-/* ── Add button ── */
 .add-btn-wrap {
     margin-top: 32px;
     display: flex;
@@ -262,7 +255,6 @@ main {
 .btn-add:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.22); }
 .btn-add:active { transform: translateY(0); }
 
-/* ── Modal ── */
 .modal-overlay {
     position: fixed; inset: 0;
     background: rgba(0,0,0,0.35);
@@ -361,7 +353,6 @@ main {
 }
 .btn-cancel:hover { color: var(--ink); border-color: var(--ink); }
 
-/* ── Toast ── */
 #toast-container {
     position: fixed;
     bottom: 28px;
@@ -394,7 +385,6 @@ main {
 }
 .toast.hiding { animation: toastOut 0.3s ease forwards; }
 
-/* ── Responsive ── */
 @media (max-width: 600px) {
     header { padding: 14px 18px; }
     main { padding: 20px 14px 60px; }

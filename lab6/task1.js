@@ -1,4 +1,3 @@
-// ── State ──────────────────────────────────────────────
 let products = [];
 let editingId = null;
 let activeFilter = null;
@@ -9,7 +8,6 @@ const generateId = () => Math.random().toString(36).slice(2, 8).toUpperCase();
 const defaultImg = name =>
     `https://placehold.co/400x300/f0e8e4/c8552a?text=${encodeURIComponent(name.slice(0,12))}`;
 
-// ── Pure functions ─────────────────────────────────────
 const createProduct = (name, price, category, image, id = generateId()) => ({
     id,
     name,
@@ -45,7 +43,6 @@ const calcTotal = list =>
 
 const getCategories = list => [...new Set(list.map(p => p.category))];
 
-// ── Render ─────────────────────────────────────────────
 const renderCard = product => {
     const el = document.createElement('div');
     el.className = 'product-card';
@@ -86,7 +83,6 @@ const renderList = () => {
         visible.forEach(p => container.appendChild(renderCard(p)));
     }
 
-    // total
     document.getElementById('total-display').textContent =
         `Загалом: ${calcTotal(products).toLocaleString('uk-UA')} ₴`;
 
@@ -115,7 +111,6 @@ const renderFilterButtons = () => {
     }
 };
 
-// ── Actions ────────────────────────────────────────────
 const deleteProduct = id => {
     const card = document.querySelector(`.product-card[data-id="${id}"]`);
     const p = products.find(x => x.id === id);
@@ -153,7 +148,6 @@ const resetSort = () => {
     renderList();
 };
 
-// ── Modal ──────────────────────────────────────────────
 const openModal = () => {
     editingId = null;
     document.getElementById('modal-title').textContent = 'Новий товар';
@@ -196,7 +190,6 @@ const validateForm = ({ name, price, category }) =>
 const submitModal = () => {
     const vals = getFormValues();
     if (!validateForm(vals)) {
-        // trigger HTML5 validation visuals
         ['f-name','f-price','f-category'].forEach(id => {
             const el = document.getElementById(id);
             if (!el.checkValidity()) el.reportValidity();
@@ -218,7 +211,6 @@ const submitModal = () => {
     renderList();
 };
 
-// ── Toast ──────────────────────────────────────────────
 const showToast = (msg, type = 'success') => {
     const container = document.getElementById('toast-container');
     const toast = document.createElement('div');
@@ -231,12 +223,10 @@ const showToast = (msg, type = 'success') => {
     }, 3200);
 };
 
-// ── Close modal on backdrop click ─────────────────────
 document.getElementById('modal-overlay').addEventListener('click', e => {
     if (e.target === e.currentTarget) closeModal();
 });
 
-// ── Seed data ──────────────────────────────────────────
 products = [
     createProduct('Бездротові навушники', 2499, 'Електроніка', 'https://jey-tech.com.ua/image/cache/catalog/image2025-05-3012-05-53-1748595977-1000x1000.png'),
     createProduct('Лляна сорочка', 890,  'Одяг',       'https://static.wixstatic.com/media/0b2597_19ae966d9527475ebf68d6f4e17422c4~mv2.png/v1/fill/w_1090,h_1454,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/0b2597_19ae966d9527475ebf68d6f4e17422c4~mv2.png'),

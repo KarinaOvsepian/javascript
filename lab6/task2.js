@@ -1,8 +1,6 @@
-// ── State ──────────────────────────────────────────────
 let tasks = [];
 let activeSort = null;
 
-// ── Pure functions ─────────────────────────────────────
 const genId = () => Math.random().toString(36).slice(2, 9);
 
 const createTask = text => ({
@@ -32,7 +30,7 @@ const sortTasks = (list, key) => {
     return [...list].sort((a, b) =>
         key === 'created' ? a.createdAt - b.createdAt :
             key === 'updated' ? b.updatedAt - a.updatedAt :
-                /* done */          Number(a.done) - Number(b.done)
+                          Number(a.done) - Number(b.done)
     );
 };
 
@@ -44,14 +42,12 @@ const formatDate = ts => {
 
 const countDone = list => list.filter(t => t.done).length;
 
-// ── Render ─────────────────────────────────────────────
 const renderTaskEl = task => {
     const li = document.createElement('li');
     li.className = 'task-item' + (task.done ? ' done' : '');
     li.dataset.id = task.id;
     li.setAttribute('role', 'listitem');
 
-    // Checkbox
     const check = document.createElement('div');
     check.className = 'task-check';
     check.setAttribute('role', 'checkbox');
@@ -61,7 +57,6 @@ const renderTaskEl = task => {
     check.onclick = () => handleToggle(task.id);
     check.onkeydown = e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); handleToggle(task.id); } };
 
-    // Text
     const span = document.createElement('span');
     span.className = 'task-text';
     span.contentEditable = 'true';
@@ -71,13 +66,11 @@ const renderTaskEl = task => {
     span.onblur = () => handleEdit(task.id, span.textContent);
     span.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); span.blur(); } };
 
-    // Date
     const date = document.createElement('span');
     date.className = 'task-date';
     date.textContent = formatDate(task.updatedAt);
     date.title = 'Оновлено: ' + formatDate(task.updatedAt);
 
-    // Delete btn
     const del = document.createElement('button');
     del.className = 'btn-delete';
     del.innerHTML = '✕';
@@ -109,7 +102,6 @@ const renderList = () => {
         `${countDone(tasks)} / ${tasks.length} виконано`;
 };
 
-// ── Handlers ───────────────────────────────────────────
 const handleAdd = e => {
     e.preventDefault();
     const input = document.getElementById('new-task-input');
@@ -161,7 +153,6 @@ const resetSort = () => {
     renderList();
 };
 
-// ── Toast ──────────────────────────────────────────────
 const showToast = (msg, type = 'success') => {
     const container = document.getElementById('toast-container');
     const toast = document.createElement('div');
@@ -174,11 +165,10 @@ const showToast = (msg, type = 'success') => {
     }, 3000);
 };
 
-// ── Seed ──────────────────────────────────────────────
 tasks = [
-    { ...createTask('Переглянути документацію по JS'), id: genId() },
-    { ...createTask('Зробити домашнє завдання'), id: genId(), done: true, updatedAt: Date.now() - 3600000 },
-    { ...createTask('Випити каву ☕'), id: genId() },
+    { ...createTask('Зробити лабу з js'), id: genId() },
+    { ...createTask('Купити продукти'), id: genId(), done: true, updatedAt: Date.now() - 3600000 },
+    { ...createTask('Записатися на курси'), id: genId() },
 ];
 
 renderList();
