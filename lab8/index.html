@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Pair Game</title>
+    <script src="index.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Memory Pair</h1>
+
+<!-- SETTINGS SCREEN -->
+<div class="screen active" id="screenSettings">
+    <div class="settings-box">
+        <h2>Налаштування гри</h2>
+
+        <!-- Players -->
+        <div class="setting-row">
+            <label>Кількість гравців</label>
+            <div class="radio-group">
+                <input type="radio" name="players" id="p1" value="1" checked>
+                <label for="p1">1 гравець</label>
+                <input type="radio" name="players" id="p2" value="2">
+                <label for="p2">2 гравці</label>
+            </div>
+        </div>
+
+        <div class="setting-row">
+            <label>Імена гравців</label>
+            <div class="player-names">
+                <input type="text" id="name1" placeholder="Гравець 1" maxlength="20">
+                <input type="text" id="name2" placeholder="Гравець 2" maxlength="20" disabled style="opacity:0.4">
+            </div>
+        </div>
+
+        <!-- Grid size -->
+        <div class="setting-row">
+            <label>Розмір поля (рядки × стовпці)</label>
+            <div style="display:flex;gap:12px;">
+                <select id="rows">
+                    <option value="3">3 рядки</option>
+                    <option value="4" selected>4 рядки</option>
+                    <option value="5">5 рядків</option>
+                    <option value="6">6 рядків</option>
+                </select>
+                <select id="cols">
+                    <option value="4" selected>4 стовпці</option>
+                    <option value="5">5 стовпців</option>
+                    <option value="6">6 стовпців</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Difficulty -->
+        <div class="setting-row">
+            <label>Складність (таймер)</label>
+            <div class="radio-group">
+                <input type="radio" name="diff" id="easy" value="180" checked>
+                <label for="easy">Easy · 3 хв</label>
+                <input type="radio" name="diff" id="normal" value="120">
+                <label for="normal">Normal · 2 хв</label>
+                <input type="radio" name="diff" id="hard" value="60">
+                <label for="hard">Hard · 1 хв</label>
+            </div>
+        </div>
+
+        <!-- Rounds -->
+        <div class="setting-row">
+            <label>Кількість раундів</label>
+            <input type="number" id="rounds" value="1" min="1" max="10" style="width:100px;">
+        </div>
+
+        <div class="settings-actions">
+            <button class="btn btn-secondary" id="btnReset">↺ Скинути</button>
+            <button class="btn btn-primary" id="btnStart">▶ Розпочати гру</button>
+        </div>
+    </div>
+</div>
+
+<!-- GAME SCREEN -->
+<div class="screen" id="screenGame">
+    <div class="game-header">
+        <div class="player-tabs" id="playerTabs"></div>
+        <div class="stats-bar">
+            <div class="stat-badge" id="statMoves">0 ходів</div>
+            <div class="stat-badge timer" id="statTimer">--:--</div>
+            <button class="btn btn-secondary" id="btnRestart" style="padding:8px 16px;font-size:13px;">↺ Рестарт</button>
+        </div>
+    </div>
+    <div class="round-info" id="roundInfo"></div>
+    <div class="board" id="board"></div>
+</div>
+
+<!-- WIN SCREEN -->
+<div class="screen" id="screenWin">
+    <div class="win-box">
+        <h2>🏆 Гра завершена!</h2>
+        <div class="winner-name" id="winnerName"></div>
+        <div class="round-results" id="roundResults"></div>
+        <div class="win-actions">
+            <button class="btn btn-secondary" id="btnNewGame">⚙️ Нові налаштування</button>
+            <button class="btn btn-primary" id="btnPlayAgain">▶ Грати знову</button>
+        </div>
+    </div>
+</div>
+
+<!-- TURN OVERLAY -->
+<div class="overlay hidden" id="overlay">
+    <div class="overlay-box">
+        <h3 id="overlayTitle"></h3>
+        <p id="overlayBody"></p>
+        <button class="btn btn-primary" id="overlayBtn">Готово</button>
+    </div>
+</div>
+</body>
+</html>
