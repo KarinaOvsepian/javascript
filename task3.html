@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Kanban</title>
+    <script src="task3.js" defer></script>
+    <link rel="stylesheet" href="style3.css">
+</head>
+<body>
+<div class="kanban">
+    <div class="column" id="to-do">
+        <div class="column-header blue">To do</div>
+        <div class="items-container" ondragover="allowDrop(event)" ondrop="drop(event)">
+            <div class="item" id="item-9" draggable="true" ondragstart="drag(event)">Item #9</div>
+            <div class="item" id="item-3" draggable="true" ondragstart="drag(event)">Item #3</div>
+            <div class="item" id="item-5" draggable="true" ondragstart="drag(event)">Item #5</div>
+            <div class="item" id="item-4" draggable="true" ondragstart="drag(event)">Item #4</div>
+        </div>
+    </div>
+
+    <div class="column" id="working">
+        <div class="column-header orange">Working</div>
+        <div class="items-container" ondragover="allowDrop(event)" ondrop="drop(event)">
+            <div class="item" id="item-6" draggable="true" ondragstart="drag(event)">Item #6</div>
+            <div class="item" id="item-8" draggable="true" ondragstart="drag(event)">Item #8</div>
+        </div>
+    </div>
+
+    <div class="column" id="done">
+        <div class="column-header green">Done</div>
+        <div class="items-container" ondragover="allowDrop(event)" ondrop="drop(event)">
+            <div class="item" id="item-11" draggable="true" ondragstart="drag(event)">Item #11</div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
