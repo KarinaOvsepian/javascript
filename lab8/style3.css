@@ -24,7 +24,6 @@
     border-radius: 4px 4px 0 0;
 }
 
-/* Кольори шапок */
 .blue { background-color: #4a90e2; }
 .orange { background-color: #f5a623; }
 .green { background-color: #27ae60; }
@@ -47,7 +46,6 @@
 .item:active { cursor: grabbing; }
 .item.dragging { opacity: 0.5; }
 
-/* Візуальний фідбек при наведенні на колонку */
 .items-container.drag-over {
     background-color: #e0e0e0;
     border: 2px dashed #ccc;

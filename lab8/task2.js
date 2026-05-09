@@ -1,7 +1,6 @@
 const createSlider = (containerId, userConfig) => {
-    // 1. Дефолтні параметри
     const defaultConfig = {
-        slides: [], // масив об'єктів {type: 'text'/'img', content: '...'}
+        slides: [],
         duration: 500,
         autoplay: false,
         autoplaySpeed: 3000,
@@ -16,11 +15,9 @@ const createSlider = (containerId, userConfig) => {
     let currentIndex = 0;
     let autoplayInterval = null;
 
-    // --- Pure Logic Functions ---
     const getNextIndex = (index, total) => (index + 1) % total;
     const getPrevIndex = (index, total) => (index - 1 + total) % total;
 
-    // --- Render Functions ---
     const renderSlides = () => {
         track.innerHTML = config.slides.map(slide => `
             <div class="slide">
@@ -43,7 +40,6 @@ const createSlider = (containerId, userConfig) => {
         });
     };
 
-    // --- UI Helpers ---
     const addControls = () => {
         if (config.showArrows) {
             const nextBtn = document.createElement('button');
@@ -73,15 +69,12 @@ const createSlider = (containerId, userConfig) => {
         }
     };
 
-    // --- Event Listeners ---
     const initEvents = () => {
-        // Клавіатура
         window.addEventListener('keydown', (e) => {
             if (e.key === 'ArrowRight') moveToIndex(getNextIndex(currentIndex, config.slides.length));
             if (e.key === 'ArrowLeft') moveToIndex(getPrevIndex(currentIndex, config.slides.length));
         });
 
-        // Пауза при наведенні
         if (config.autoplay) {
             container.addEventListener('mouseenter', stopAutoplay);
             container.addEventListener('mouseleave', startAutoplay);
@@ -97,7 +90,6 @@ const createSlider = (containerId, userConfig) => {
 
     const stopAutoplay = () => clearInterval(autoplayInterval);
 
-    // --- Initialization ---
     renderSlides();
     addControls();
     initEvents();
@@ -105,7 +97,6 @@ const createSlider = (containerId, userConfig) => {
     startAutoplay();
 };
 
-// Використання
 createSlider('my-slider', {
     slides: [
         { type: 'text', content: '<h2>Slide 1</h2><p>Ласкаво просимо!</p>' },

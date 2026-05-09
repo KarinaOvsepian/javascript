@@ -10,12 +10,10 @@
 <body>
 <h1>Memory Pair</h1>
 
-<!-- SETTINGS SCREEN -->
 <div class="screen active" id="screenSettings">
     <div class="settings-box">
         <h2>Налаштування гри</h2>
 
-        <!-- Players -->
         <div class="setting-row">
             <label>Кількість гравців</label>
             <div class="radio-group">
@@ -34,7 +32,6 @@
             </div>
         </div>
 
-        <!-- Grid size -->
         <div class="setting-row">
             <label>Розмір поля (рядки × стовпці)</label>
             <div style="display:flex;gap:12px;">
@@ -52,7 +49,6 @@
             </div>
         </div>
 
-        <!-- Difficulty -->
         <div class="setting-row">
             <label>Складність (таймер)</label>
             <div class="radio-group">
@@ -65,20 +61,18 @@
             </div>
         </div>
 
-        <!-- Rounds -->
         <div class="setting-row">
             <label>Кількість раундів</label>
             <input type="number" id="rounds" value="1" min="1" max="10" style="width:100px;">
         </div>
 
         <div class="settings-actions">
-            <button class="btn btn-secondary" id="btnReset">↺ Скинути</button>
-            <button class="btn btn-primary" id="btnStart">▶ Розпочати гру</button>
+            <button class="btn btn-secondary" id="btnReset">Скинути</button>
+            <button class="btn btn-primary" id="btnStart">Розпочати гру</button>
         </div>
     </div>
 </div>
 
-<!-- GAME SCREEN -->
 <div class="screen" id="screenGame">
     <div class="game-header">
         <div class="player-tabs" id="playerTabs"></div>
@@ -92,10 +86,9 @@
     <div class="board" id="board"></div>
 </div>
 
-<!-- WIN SCREEN -->
 <div class="screen" id="screenWin">
     <div class="win-box">
-        <h2>🏆 Гра завершена!</h2>
+        <h2>Гра завершена!</h2>
         <div class="winner-name" id="winnerName"></div>
         <div class="round-results" id="roundResults"></div>
         <div class="win-actions">
@@ -105,7 +98,6 @@
     </div>
 </div>
 
-<!-- TURN OVERLAY -->
 <div class="overlay hidden" id="overlay">
     <div class="overlay-box">
         <h3 id="overlayTitle"></h3>

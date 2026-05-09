@@ -11,7 +11,6 @@ const INITIAL_CARDS = [
     { id: 10, icon: '🐘', name: 'PHP',         sub: 'веб / сервер' },
 ];
 
-// ─── Pure functions ──────────────────────────────────────────────────────────
 const removeCard    = (cards, id)       => cards.filter(c => c.id !== id);
 
 const moveCard = (cards, fromId, toId) => {
@@ -62,7 +61,6 @@ const renderGrid = (grid, cards, isEditing) => {
     });
 };
 
-// ─── State & side-effects ────────────────────────────────────────────────────
 const state = {
     cards:     [...INITIAL_CARDS],
     isEditing: false,
@@ -82,14 +80,12 @@ const update = () => {
         : 'Натисніть «Редагувати» для керування картками';
 };
 
-// Toggle edit mode
 editBtn.addEventListener('click', () => {
     state.isEditing = !state.isEditing;
     state.dragId = null;
     update();
 });
 
-// Delegated events on grid
 grid.addEventListener('click', e => {
     const delBtn = e.target.closest('.btn-delete');
     if (!delBtn || !state.isEditing) return;
@@ -98,7 +94,6 @@ grid.addEventListener('click', e => {
     update();
 });
 
-// ─── Drag & Drop (only in edit mode) ────────────────────────────────────────
 grid.addEventListener('dragstart', e => {
     if (!state.isEditing) return;
     const card = e.target.closest('.card');
@@ -112,7 +107,6 @@ grid.addEventListener('dragstart', e => {
 grid.addEventListener('dragend', e => {
     const card = e.target.closest('.card');
     if (card) card.classList.remove('dragging');
-    // remove any drag-over highlights
     grid.querySelectorAll('.drag-over').forEach(el => el.classList.remove('drag-over'));
     state.dragId = null;
 });
@@ -145,5 +139,4 @@ grid.addEventListener('drop', e => {
     update();
 });
 
-// ─── Init ────────────────────────────────────────────────────────────────────
 update();

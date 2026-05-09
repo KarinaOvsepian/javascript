@@ -9,9 +9,6 @@ const EMOJI_POOL = [
     ['🎃','Гарбуз'],['👾','Монстр'],['🤖','Робот'],['👻','Привид'],['🧸','Ведмідь'],
 ];
 
-// ══════════════════════════════════════════════════════════
-// PURE FUNCTIONS
-// ══════════════════════════════════════════════════════════
 const shuffle = arr => {
     const a = [...arr];
     for (let i = a.length - 1; i > 0; i--) {
@@ -84,9 +81,7 @@ const getTournamentWinner = roundResults => {
     return best;
 };
 
-// ══════════════════════════════════════════════════════════
-// STATE
-// ══════════════════════════════════════════════════════════
+
 let cfg = {};
 let game = {};
 
@@ -99,9 +94,7 @@ const DEFAULT_CFG = {
     rounds: 1,
 };
 
-// ══════════════════════════════════════════════════════════
-// DOM REFS
-// ══════════════════════════════════════════════════════════
+
 const $  = id => document.getElementById(id);
 const screens = { settings: $('screenSettings'), game: $('screenGame'), win: $('screenWin') };
 
@@ -109,9 +102,6 @@ const showScreen = name => {
     Object.entries(screens).forEach(([k, el]) => el.classList.toggle('active', k === name));
 };
 
-// ══════════════════════════════════════════════════════════
-// TIMER
-// ══════════════════════════════════════════════════════════
 let timerInterval = null;
 
 const startTimer = () => {
@@ -136,16 +126,13 @@ const renderTimer = () => {
     el.classList.toggle('urgent', game.timeLeft <= 15);
 };
 
-// ══════════════════════════════════════════════════════════
-// RENDER
-// ══════════════════════════════════════════════════════════
 const renderPlayerTabs = () => {
     const tabs = $('playerTabs');
     tabs.innerHTML = game.players
         .map((p, i) => `
       <div class="player-tab ${i === game.currentPlayer ? 'active' : ''}">
         ${p.name}
-        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent3);margin-left:6px">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent);margin-left:6px">
           ${p.matched/2}🃏 ${p.moves}ходів
         </span>
       </div>`)
@@ -187,9 +174,6 @@ const renderBoard = () => {
     });
 };
 
-// ══════════════════════════════════════════════════════════
-// GAME LOGIC
-// ══════════════════════════════════════════════════════════
 const initRound = () => {
     game.cards   = makeCards(cfg.rows, cfg.cols);
     game.flipped = [];
@@ -197,7 +181,6 @@ const initRound = () => {
     game.paused  = false;
     game.timeLeft = cfg.timerSec;
 
-    // reset per-round player stats
     game.players = game.players.map(p => ({ ...p, moves: 0, matched: 0, time: 0 }));
     if (cfg.playerCount === 2) game.currentPlayer = 0;
 
@@ -232,7 +215,6 @@ const onCardClick = idx => {
     if (game.flipped.includes(idx)) return;
     if (game.flipped.length >= 2) return;
 
-    // flip
     game.flipped = [...game.flipped, idx];
     const cardEl = $('board').querySelector(`[data-idx="${idx}"]`);
     cardEl.classList.add('flipped');
@@ -244,7 +226,6 @@ const onCardClick = idx => {
 
         const [a, b] = game.flipped;
         if (checkPair(game.cards, a, b)) {
-            // match
             game.cards = applyMatch(game.cards, a, b);
             game.players[game.currentPlayer].matched += 2;
             game.flipped = [];
@@ -262,7 +243,6 @@ const onCardClick = idx => {
                 setTimeout(() => endRound(false), 500);
             }
         } else {
-            // no match
             setTimeout(() => {
                 [$('board').querySelector(`[data-idx="${a}"]`),
                     $('board').querySelector(`[data-idx="${b}"]`)]
@@ -276,7 +256,6 @@ const onCardClick = idx => {
                     game.flipped = [];
                     game.locked  = false;
 
-                    // switch player in 2-player mode
                     if (cfg.playerCount === 2) {
                         game.currentPlayer = 1 - game.currentPlayer;
                         renderPlayerTabs();
@@ -317,7 +296,7 @@ const endRound = (timedOut) => {
 
 const showRoundOverlay = (winner, timedOut) => {
     game.paused = true;
-    $('overlayTitle').textContent = timedOut ? '⏰ Час вийшов!' : `✅ Раунд завершено!`;
+    $('overlayTitle').textContent = timedOut ? 'Час вийшов!' : `Раунд завершено!`;
     $('overlayBody').textContent  = `Переможець раунду: ${winner}. Натисніть, щоб розпочати наступний.`;
     $('overlay').classList.remove('hidden');
     $('overlayBtn').onclick = () => {
@@ -343,14 +322,11 @@ const showWin = () => {
       <span class="rnd-label">Раунд ${i + 1}</span>
       <span class="rnd-winner">${r.winner}</span>
       <span class="rnd-stats">
-        ${r.players.map(p => `${p.name}: ${p.matched/2}🃏 ${p.moves}ходів ${formatTime(p.time)}`).join(' | ')}
+        ${r.players.map(p => `${p.name}: ${p.matched/2} ${p.moves}ходів ${formatTime(p.time)}`).join(' | ')}
       </span>
     </div>`).join('');
 };
 
-// ══════════════════════════════════════════════════════════
-// SETTINGS UI
-// ══════════════════════════════════════════════════════════
 const readSettings = () => ({
     playerCount: Number(document.querySelector('input[name="players"]:checked').value),
     names: [$('name1').value.trim() || 'Гравець 1', $('name2').value.trim() || 'Гравець 2'],
@@ -410,5 +386,4 @@ $('btnPlayAgain').addEventListener('click', () => {
     initRound();
 });
 
-// Init
 applyDefault();
