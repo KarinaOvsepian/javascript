@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Friendspace</title>
+    <script src="index.js" defer></script>
+    <link rel="stylesheet" href="style.css"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="auth-screen" class="screen">
+    <div class="auth-card">
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="login">Login</button>
+            <button class="tab-btn" data-tab="register">Sign Up</button>
+        </div>
+
+        <div id="login-panel" class="form-panel active">
+            <div class="form-title">Welcome back</div>
+            <div class="form-subtitle">Sign in to your account</div>
+            <form id="loginForm" novalidate>
+                <div class="field">
+                    <label for="l-username">Username</label>
+                    <div class="input-wrap">
+                        <input type="text" id="l-username" placeholder="your_username" autocomplete="username"/>
+                    </div>
+                    <span class="error-msg" id="l-username-err"></span>
+                </div>
+                <div class="field">
+                    <label for="l-password">Password</label>
+                    <div class="input-wrap">
+                        <input type="password" id="l-password" placeholder="••••••••" autocomplete="current-password"/>
+                        <button type="button" class="eye-btn" data-target="l-password">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
+                    </div>
+                    <span class="error-msg" id="l-password-err"></span>
+                </div>
+                <label class="checkbox-wrap">
+                    <input type="checkbox" id="remember-me"/>
+                    <span class="custom-check">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="#fff" stroke-width="2"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg>
+          </span>
+                    Remember me
+                </label>
+                <button type="submit" class="btn">Sign In →</button>
+                <div class="success-msg" id="login-success">✓ Successfully signed in!</div>
+            </form>
+        </div>
+
+        <div id="register-panel" class="form-panel">
+            <div class="form-title">Create account</div>
+            <div class="form-subtitle">Fill in the details below</div>
+            <form id="registerForm" novalidate>
+                <div class="row">
+                    <div class="field">
+                        <label for="r-firstname">First Name</label>
+                        <div class="input-wrap"><input type="text" id="r-firstname" placeholder="John"/></div>
+                        <span class="error-msg" id="r-firstname-err"></span>
+                    </div>
+                    <div class="field">
+                        <label for="r-lastname">Last Name</label>
+                        <div class="input-wrap"><input type="text" id="r-lastname" placeholder="Doe"/></div>
+                        <span class="error-msg" id="r-lastname-err"></span>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="r-username">Username</label>
+                    <div class="input-wrap"><input type="text" id="r-username" placeholder="your_username"/></div>
+                    <span class="error-msg" id="r-username-err"></span>
+                </div>
+                <div class="field">
+                    <label for="r-email">Email</label>
+                    <div class="input-wrap"><input type="email" id="r-email" placeholder="john@example.com"/></div>
+                    <span class="error-msg" id="r-email-err"></span>
+                </div>
+                <div class="row">
+                    <div class="field">
+                        <label for="r-password">Password</label>
+                        <div class="input-wrap">
+                            <input type="password" id="r-password" placeholder="••••••••"/>
+                            <button type="button" class="eye-btn" data-target="r-password">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                            </button>
+                        </div>
+                        <span class="error-msg" id="r-password-err"></span>
+                    </div>
+                    <div class="field">
+                        <label for="r-confirm">Confirm Password</label>
+                        <div class="input-wrap">
+                            <input type="password" id="r-confirm" placeholder="••••••••"/>
+                            <button type="button" class="eye-btn" data-target="r-confirm">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                            </button>
+                        </div>
+                        <span class="error-msg" id="r-confirm-err"></span>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="r-phone">Phone</label>
+                    <div class="input-wrap"><input type="tel" id="r-phone" placeholder="+380XXXXXXXXX"/></div>
+                    <span class="error-msg" id="r-phone-err"></span>
+                </div>
+                <div class="row">
+                    <div class="field">
+                        <label for="r-dob">Date of Birth</label>
+                        <div class="input-wrap"><input type="date" id="r-dob"/></div>
+                        <span class="error-msg" id="r-dob-err"></span>
+                    </div>
+                    <div class="field">
+                        <label>Sex</label>
+                        <div class="radio-group" id="sex-group">
+                            <label class="radio-option"><input type="radio" name="sex" value="male"/> ♂ Male</label>
+                            <label class="radio-option"><input type="radio" name="sex" value="female"/> ♀ Female</label>
+                        </div>
+                        <span class="error-msg" id="r-sex-err"></span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="field">
+                        <label for="r-country">Country</label>
+                        <div class="input-wrap">
+                            <select id="r-country">
+                                <option value="">Select country</option>
+                                <option>Ukraine</option><option>Poland</option><option>Germany</option>
+                                <option>USA</option><option>UK</option><option>France</option>
+                                <option>Canada</option><option>Spain</option><option>Italy</option>
+                                <option>Netherlands</option>
+                            </select>
+                            <span class="select-arrow">▾</span>
+                        </div>
+                        <span class="error-msg" id="r-country-err"></span>
+                    </div>
+                    <div class="field">
+                        <label for="r-city">City</label>
+                        <div class="input-wrap">
+                            <select id="r-city" disabled>
+                                <option value="">Select city</option>
+                            </select>
+                            <span class="select-arrow">▾</span>
+                        </div>
+                        <span class="error-msg" id="r-city-err"></span>
+                    </div>
+                </div>
+                <button type="submit" class="btn">Create Account →</button>
+                <div class="success-msg" id="register-success">✓ Successfully registered! Welcome aboard.</div>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<div id="app-screen" class="screen hidden">
+
+    <header class="topbar">
+        <div class="topbar-brand">
+            <span class="brand-dot"></span>
+            <span>Friendspace</span>
+        </div>
+        <div class="topbar-center">
+            <div class="search-wrap">
+                <svg class="icon-search" viewBox="0 0 20 20" fill="none"><circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <input type="text" id="search-input" placeholder="Search by name…"/>
+                <button class="search-clear hidden" id="search-clear">✕</button>
+            </div>
+        </div>
+        <div class="topbar-right">
+            <span id="topbar-user" class="topbar-username"></span>
+            <button class="btn-logout" id="logout-btn">Sign Out</button>
+        </div>
+    </header>
+
+    <div class="controls-bar">
+        <div class="filter-group">
+            <label class="filter-label">Sort</label>
+            <div class="input-wrap">
+                <select id="sort-select">
+                    <option value="">— select —</option>
+                    <option value="name-asc">Name A→Z</option>
+                    <option value="name-desc">Name Z→A</option>
+                    <option value="age-asc">Age ↑</option>
+                    <option value="age-desc">Age ↓</option>
+                    <option value="date-asc">Joined ↑</option>
+                    <option value="date-desc">Joined ↓</option>
+                </select>
+                <span class="select-arrow">▾</span>
+            </div>
+        </div>
+        <div class="filter-group">
+            <label class="filter-label">Age</label>
+            <div class="range-inputs">
+                <input type="number" id="filter-age-min" placeholder="from" min="1" max="120"/>
+                <span>—</span>
+                <input type="number" id="filter-age-max" placeholder="to" min="1" max="120"/>
+            </div>
+        </div>
+        <div class="filter-group">
+            <label class="filter-label">City</label>
+            <input type="text" id="filter-city" placeholder="Kyiv…"/>
+        </div>
+        <div class="filter-group">
+            <label class="filter-label">Email</label>
+            <input type="text" id="filter-email" placeholder="@…"/>
+        </div>
+        <div class="filter-group">
+            <label class="filter-label">Birth year</label>
+            <div class="range-inputs">
+                <input type="number" id="filter-birth-from" placeholder="from" min="1900" max="2025"/>
+                <span>—</span>
+                <input type="number" id="filter-birth-to" placeholder="to" min="1900" max="2025"/>
+            </div>
+        </div>
+        <label class="favorites-toggle">
+            <input type="checkbox" id="filter-favorites"/>
+            <span>Saved</span>
+        </label>
+        <button class="btn-reset" id="reset-filters">Reset</button>
+    </div>
+
+    <div class="pagination-info">
+        <span id="result-count"></span>
+        <div class="pagination-nums" id="pagination-top"></div>
+    </div>
+
+    <main class="cards-grid" id="cards-grid">
+        <div class="loading-spinner" id="loading">
+            <div class="spinner"></div>
+        </div>
+    </main>
+
+    <div class="pagination-bar" id="pagination-bottom"></div>
+
+</div>
+
+<div id="toast" class="toast hidden"></div>
+</body>
+</html>
